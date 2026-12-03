@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квантастика · Личный кабинет</title>
+<style>
+:root{--purple:#5b4b9e;--acc:#6c4fd4;--acc2:#4f46e5;--pink:#ef4444;--bg:#f2f3f9;--card:#fff;--line:#e6e6f0;--txt:#2d2a45;--mut:#8a87a3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:15px}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select{font-family:inherit}
+a{color:var(--acc2)}
+
+/* ---------- LOGIN ---------- */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#5b4b9e 0%,#7a6bd6 50%,#4f46e5 100%);padding:20px}
+.login-card{background:#fff;border-radius:22px;padding:44px 40px;max-width:420px;width:100%;box-shadow:0 30px 80px rgba(40,30,90,.35);text-align:center}
+.login-card .logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+.login-card .brain{font-size:34px}
+.lg-name{font-weight:800;font-size:22px;letter-spacing:.5px;color:var(--purple)}
+.lg-sub{font-size:10px;letter-spacing:1.6px;color:var(--mut);text-transform:uppercase;margin-bottom:26px}
+.login-card h2{font-size:20px;margin-bottom:6px}
+.login-card .hint{color:var(--mut);font-size:13px;margin-bottom:22px}
+.field{text-align:left;margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--purple);margin-bottom:6px;letter-spacing:.4px}
+.field input{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:15px;outline:none;transition:.2s}
+.field input:focus{border-color:var(--acc)}
+.btn-main{width:100%;padding:13px;border-radius:12px;background:linear-gradient(135deg,#6c4fd4,#4f46e5);color:#fff;font-weight:700;font-size:15px;margin-top:6px;transition:.2s}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(90,70,200,.35)}
+#err{display:none;background:#fee2e2;color:#b91c1c;padding:10px;border-radius:10px;font-size:13px;margin-top:12px}
+.backlink{display:inline-block;margin-top:20px;color:var(--mut);font-size:13px;text-decoration:none}
+
+/* ---------- LAYOUT ---------- */
+#app{display:none}
+.wrap{display:flex;min-height:100vh}
+.sidebar{width:262px;background:#fff;min-height:100vh;position:fixed;top:0;left:0;overflow-y:auto;padding:16px 14px 26px;border-right:1px solid var(--line);z-index:20;scrollbar-width:thin}
+.burger{position:absolute;top:14px;right:12px;background:none;font-size:20px;color:var(--purple)}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:2px}
+.brand .brain{font-size:30px;filter:hue-rotate(0)}
+.brand-name{font-weight:800;font-size:17px;color:#6a5acd;letter-spacing:.4px}
+.brand-sub{font-size:8.5px;letter-spacing:1.1px;color:var(--mut);text-transform:uppercase;margin:-2px 0 16px 44px}
+.userbox{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.avatar{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9f8bff,#5b4b9e 70%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 4px 10px rgba(90,70,200,.35)}
+.userbox b{font-size:14px}
+.userbox .lk-out{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--mut);background:none;padding:0;display:inline-flex;gap:4px;align-items:center;margin-top:2px}
+.userbox .lk-out:hover{color:var(--pink)}
+.lang{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:14px}
+.lang span{cursor:pointer;padding:1px 3px}
+.lang .on{color:var(--purple)}
+.pillrow{display:flex;gap:8px;margin-bottom:16px}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 0;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:13px;background:#fff;color:#333}
+.pill.max{color:#7b5cff}.pill.tg{color:#229ed9}
+.pill:hover{border-color:currentColor}
+.stat{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;margin-bottom:6px;background:#f7f7fc;font-size:13.5px}
+.stat .ic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex-shrink:0}
+.stat .ic.l{background:#7c5cff}.stat .ic.c{background:#f5a623}
+.stat b{margin-left:auto;font-size:14px}
+.stat .coin{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd76e,#f0a819);display:inline-block;box-shadow:inset -1px -2px 0 rgba(160,90,0,.4)}
+.stat .val{display:flex;align-items:center;gap:6px;margin-left:auto}
+.menu{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.mitem{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:14px;color:#3c3856;margin-bottom:2px;position:relative;transition:.15s}
+.mitem .mi{width:20px;text-align:center;font-size:15px}
+.mitem:hover{background:#f3f1fb}
+.mitem.active{background:#e4e0fa;color:var(--purple);font-weight:700}
+.badge{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:#ef5350;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.badge.green{background:#2fbf71}
+
+/* ---------- MAIN ---------- */
+.main{margin-left:262px;flex:1;padding:26px 34px 40px;max-width:1500px}
+.card{background:#fff;border-radius:16px;padding:24px 26px;box-shadow:0 2px 10px rgba(60,50,120,.05);margin-bottom:24px}
+h1.pg{font-size:30px;font-weight:800;letter-spacing:.5px;margin-bottom:4px}
+.uline{width:88px;height:5px;border-radius:3px;background:linear-gradient(90deg,#ff8a3c,#ff3c8a,#8a3cff);margin:8px 0 20px}
+h2.sc{font-size:19px;font-weight:800;margin-bottom:4px}
+.filters{display:flex;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.fsel{display:flex;flex-direction:column;gap:4px}
+.fsel label{font-size:11px;font-weight:700;letter-spacing:.4px;position:relative;top:8px;margin-left:8px;color:#555;background:transparent}
+.fsel select{padding:10px 14px;border:2px solid #6a5acd;border-radius:9px;background:#f6f4ff;font-size:14px;min-width:170px;outline:none;color:#333}
+.lesson{display:flex;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff;transition:.15s}
+.lesson:hover{box-shadow:0 6px 18px rgba(70,50,150,.1);transform:translateY(-1px)}
+.lesson .dt{width:64px;text-align:center;flex-shrink:0}
+.lesson .dt .d{font-size:22px;font-weight:800;color:var(--purple)}
+.lesson .dt .m{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.lesson .info{flex:1}
+.lesson .info b{font-size:15.5px}
+.lesson .meta{font-size:12.5px;color:var(--mut);margin-top:3px}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:700}
+.t-soon{background:#e8f4ff;color:#1877d2}.t-done{background:#e6f7ee;color:#1a8f4c}.t-hw{background:#fff3e0;color:#b26a00}
+.enter-btn{padding:9px 18px;border-radius:10px;background:linear-gradient(135deg,#6c4fd4,#4f46e5);color:#fff;font-weight:700;font-size:13px;flex-shrink:0}
+.enter-btn:disabled{background:#d9d6ee;color:#8a87a3;cursor:default}
+.support{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.support .lbl{font-size:14px;color:#555}
+.supbtn{flex:1;min-width:200px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:24px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.supbtn.max{color:#7b5cff}.supbtn.tg{color:#229ed9}
+.search{width:100%;max-width:420px;padding:11px 16px;border:1px solid var(--line);border-radius:10px;font-size:14px;outline:none;margin-bottom:14px}
+.search:focus{border-color:var(--acc)}
+
+/* chat */
+.chat-wrap{display:flex;gap:18px;min-height:480px}
+.chat-list{width:250px;flex-shrink:0}
+.chat-item{padding:12px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:13.5px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.chat-item:hover,.chat-item.active{border-color:var(--acc);background:#f6f4ff}
+.chat-item small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.chat-main{flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fafafd}
+.chat-head{padding:13px 18px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.chat-head .avatar{width:40px;height:40px;font-size:19px}
+.chat-head b{font-size:15px}
+.chat-head small{display:block;color:var(--mut);font-size:12px}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;min-height:320px;max-height:460px}
+.msg{max-width:75%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.45;word-wrap:break-word}
+.msg small{display:block;font-size:10.5px;opacity:.6;margin-top:4px}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#6c4fd4,#4f46e5);color:#fff;border-bottom-right-radius:5px}
+.msg.teacher{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.chat-input{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.chat-input input{flex:1;padding:11px 15px;border:1.5px solid var(--line);border-radius:24px;outline:none;font-size:14px}
+.chat-input input:focus{border-color:var(--acc)}
+.chat-input button{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#6c4fd4,#4f46e5);color:#fff;font-size:17px}
+.chip{display:inline-block;padding:4px 12px;border-radius:16px;background:#f0edff;color:#5b4b9e;font-size:12px;font-weight:700;margin:2px 6px 2px 0}
+.kv-row{display:flex;gap:14px;flex-wrap:wrap}
+.kv{flex:1;min-width:190px;background:#f7f7fc;border-radius:12px;padding:14px 16px}
+.kv .k{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.kv .v{font-size:15px;font-weight:700}
+.empty{padding:50px 20px;text-align:center;color:var(--mut);font-size:14px}
+.empty .big{font-size:44px;margin-bottom:10px}
+.hw{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
+.hw .ic{width:42px;height:42px;border-radius:12px;background:#f0edff;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.hw .st{margin-left:auto}
+.news{border-left:4px solid var(--acc);background:#f7f7fc;border-radius:0 12px 12px 0;padding:14px 18px;margin-bottom:12px}
+.news b{display:block;margin-bottom:4px}
+.news small{color:var(--mut)}
+.att{width:100%;border-collapse:collapse;font-size:14px}
+.att th{text-align:left;padding:10px 12px;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--line)}
+.att td{padding:11px 12px;border-bottom:1px solid var(--line)}
+.gamecard{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
+.gamecard .ic{font-size:26px}
+.toast{position:fixed;bottom:22px;right:22px;background:#1a8f4c;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:99}
+.toast.show{opacity:1}
+footer.lk{margin-left:262px;padding:16px 34px;color:var(--mut);font-size:12px;text-align:center}
+@media(max-width:900px){
+.sidebar{transform:translateX(-100%);transition:.25s}
+.sidebar.open{transform:none}
+.main{margin-left:0;padding:20px 16px}
+.chat-wrap{flex-direction:column}.chat-list{width:100%}
+}
+
+.call-ov{position:fixed;inset:0;background:#0e0f14;z-index:9999;display:none;flex-direction:column;font-family:inherit}
+.call-ov.on{display:flex}
+.call-top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;color:#cfd3dc}
+.call-top .live{color:#ff5d5d;font-weight:600}
+.call-tiles{flex:1;display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tile{width:280px;height:180px;border-radius:16px;background:#1c1e26;display:flex;align-items:center;justify-content:center;position:relative;color:#cfd3dc}
+.tile.speaking{outline:3px solid #4ade80}
+.tile .st{position:absolute;bottom:8px;left:12px;font-size:13px;color:#9aa0ae}
+.call-bar{display:flex;gap:14px;justify-content:center;padding:18px}
+.cbtn{width:56px;height:56px;border-radius:50%;border:none;background:#2a2d38;color:#fff;font-size:22px;cursor:pointer}
+.cbtn.off{background:#3a3d4a;opacity:.6}
+.cbtn.leave{background:#e5484d}
+.call-link{color:#8ab4ff;font-size:13px;text-align:center;padding-bottom:10px;word-break:break-all}
+/* --- живой урок --- */
+.startcard{display:flex;flex-direction:column;gap:10px;align-items:center;padding:18px;border-radius:14px;margin-bottom:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.startcard.live{background:linear-gradient(135deg,rgba(255,152,0,.16),rgba(255,152,0,.04));border-color:rgba(255,152,0,.5)}
+.startbtn{width:100%;max-width:420px;height:46px;border:none;border-radius:10px;background:#d9d9d9;color:#7a7a7a;font:600 14px/1 'Segoe UI',sans-serif;letter-spacing:3px;cursor:not-allowed;text-transform:uppercase}
+.startbtn.on{background:linear-gradient(135deg,#7c5cff,#38bdf8);color:#fff;cursor:pointer;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(124,92,255,.45)}50%{box-shadow:0 0 0 12px rgba(124,92,255,0)}}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="login">
+  <div class="login-card">
+    <div class="logo"><span class="brain">🧠</span><div><div class="lg-name">КВАНТАСТИКА</div><div class="lg-sub">онлайн-школа программирования</div></div></div>
+    <h2>Вход в личный кабинет</h2>
+    <div class="hint">Логин и пароль выдаёт администратор после заявки на бесплатный урок.</div>
+    <div class="field"><label>Телефон (логин)</label><input id="phone" placeholder="+7 900 000-00-00"></div>
+    <div class="field"><label>Пароль</label><input id="pass" type="password" placeholder="••••••••"></div>
+    <button class="btn-main" onclick="lkLogin()">Войти</button>
+    <div id="err">Неверный телефон или пароль</div>
+    <a class="backlink" href="kvantastika-site.html">← На сайт</a>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app">
+<div class="wrap">
+  <aside class="sidebar" id="sidebar">
+    <button class="burger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <div class="brand"><span class="brain">🧠</span><div class="brand-name">КВАНТАСТИКА</div></div>
+    <div class="brand-sub">онлайн-школа программирования</div>
+
+    <div class="userbox">
+      <div class="avatar">🪐</div>
+      <div><b id="side-name">—</b><br><button class="lk-out" onclick="logout()">LOG OUT ⎋</button><br>
+      <span class="lang"><span id="lg-ru" onclick="setLang('ru')">RU</span> · <span id="lg-en" class="on" onclick="setLang('en')">EN</span></span></div>
+    </div>
+
+    <div class="pillrow">
+      <button class="pill max" onclick="sup('MAX')">🅰 MAX</button>
+      <button class="pill tg" onclick="sup('Telegram')">✈ Telegram</button>
+    </div>
+
+    <div class="stat"><div class="ic l">📊</div><span id="lbl-lessons">Lessons left:</span><b id="lessons-left">42</b></div>
+    <div class="stat"><div class="ic c">◆</div><span id="lbl-coins">Codecoins:</span><span class="val"><b id="coins">660</b><span class="coin"></span></span></div>
+
+    <nav class="menu">
+      <div class="mitem" data-p="profile" onclick="page('profile')"><span class="mi">👤</span><span data-i="profile">My Profile</span></div>
+      <div class="mitem active" data-p="lessons" onclick="page('lessons')"><span class="mi">📚</span><span data-i="lessons">Lessons</span></div>
+      <div class="mitem" data-p="news" onclick="page('news')"><span class="mi">📰</span><span data-i="news">News</span><span class="badge" id="b-news">1</span></div>
+      <div class="mitem" data-p="homework" onclick="page('homework')"><span class="mi">📝</span><span data-i="homework">Homework</span></div>
+      <div class="mitem" data-p="video" onclick="page('video')"><span class="mi">🎬</span><span data-i="video">Video Courses</span><span class="badge green">2</span></div>
+      <div class="mitem" data-p="support" onclick="page('support')"><span class="mi">📞</span><span data-i="support">Support Contacts</span></div>
+      <div class="mitem" data-p="chats" onclick="page('chats')"><span class="mi">💬</span><span data-i="chats">Group Chats</span><span class="badge" id="b-chat" style="display:none">0</span></div>
+      <div class="mitem" data-p="attendance" onclick="page('attendance')"><span class="mi">📈</span><span data-i="attendance">Attendance Log</span></div>
+      <div class="mitem" data-p="games" onclick="page('games')"><span class="mi">🎮</span><span data-i="games">Games</span></div>
+      <div class="mitem" data-p="master" onclick="page('master')"><span class="mi">▶</span><span data-i="master">Master Classes</span></div>
+      <div class="mitem" data-p="blocktown" onclick="page('blocktown')"><span class="mi">🏙</span><span data-i="blocktown">Block Town</span></div>
+      <div class="mitem" data-p="typing" onclick="page('typing')"><span class="mi">⌨</span><span data-i="typing">Typing Practice</span></div>
+    </nav>
+  </aside>
+
+  <main class="main" id="main"></main>
+</div>
+<footer class="lk">🪐 Квантастика · демо-кабинет · данные хранятся локально в этом браузере · обновление каждые 2 сек</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var KEY_ACC='kv_accounts',KEY_CHAT='kv_chats';
+var TEACHERS={
+'Анна':{name:'Анна',role:'Frontend-разработчик',emoji:'👩‍💻',bio:'5 лет в коммерческой разработке. Ведёт курсы по сайтам и приложениям.'},
+'Дмитрий':{name:'Дмитрий',role:'Геймдизайнер',emoji:'👨‍💻',bio:'Сделал более 20 инди-игр. Учит придумывать свои игровые механики.'},
+'Мария':{name:'Мария',role:'Data Scientist',emoji:'👩‍🔬',bio:'Работает с машинным обучением. Ведёт нейросети и Python.'}};
+var me=null,curPage='lessons',openChatOn=true;
+var $=function(s){return document.querySelector(s)};
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function accs(){return get(KEY_ACC,{})}
+function chats(){return get(KEY_CHAT,{})}
+function digits(s){return (s||'').replace(/\D/g,'')}
+function findAcc(p){var d=digits(p),a=accs();for(var k in a){if(digits(k)===d)return{key:k,data:a[k]}}return null}
+function now(){return new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},2600)}
+
+/* --- i18n (как в оригинале: EN по умолчанию) --- */
+var I18N={
+en:{profile:'My Profile',lessons:'Lessons',news:'News',homework:'Homework',video:'Video Courses',support:'Support Contacts',chats:'Group Chats',attendance:'Attendance Log',games:'Games',master:'Master Classes',blocktown:'Block Town',typing:'Typing Practice',left:'Lessons left:',coins:'Codecoins:',upc:'Upcoming Lessons',group:'Group',period:'Period',all:'All',contact:'Contact support:',enter:'Enter',passed:'Passed',soon:'Upcoming',hw:'Homework',send:'Send',msgph:'Написать преподавателю…',mycourse:'My Course',teacher:'Teacher',format:'Format',schedule:'Schedule',status:'Status',hwtitle:'Homework',vidtitle:'Video Courses',newstitle:'News',supptitle:'Support Contacts',atttitle:'Attendance Log',date:'Date',lesson:'Lesson',result:'Result',gamestitle:'Games',mastertitle:'Master Classes',bttitle:'Block Town',typtitle:'Typing Practice',chattitle:'Chat with teacher',noreads:'Ответы обычно в течение дня'},
+ru:{profile:'Мой профиль',lessons:'Уроки',news:'Новости',homework:'Домашние задания',video:'Видео-курсы',support:'Поддержка',chats:'Групповые чаты',attendance:'Посещаемость',games:'Игры',master:'Мастер-классы',blocktown:'Block Town',typing:'Скорость печати',left:'Осталось уроков:',coins:'Кодкоины:',upc:'Ближайшие уроки',group:'Группа',period:'Период',all:'Все',contact:'Связаться с поддержкой:',enter:'Войти',passed:'Пройден',soon:'Скоро',hw:'Домашка',send:'Отправить',msgph:'Написать преподавателю…',mycourse:'Мой курс',teacher:'Преподаватель',format:'Формат',schedule:'Расписание',status:'Статус',hwtitle:'Домашние задания',vidtitle:'Видео-курсы',newstitle:'Новости',supptitle:'Контакты поддержки',atttitle:'Журнал посещаемости',date:'Дата',lesson:'Урок',result:'Результат',gamestitle:'Игры',mastertitle:'Мастер-классы',bttitle:'Block Town',typtitle:'Тренажёр печати',chattitle:'Чат с преподавателем',noreads:'Отвечаем обычно в течение дня'}};
+var lang='en';
+function setLang(l){lang=l;$('#lg-ru').classList.toggle('on',l==='ru');$('#lg-en').classList.toggle('on',l==='en');document.querySelectorAll('[data-i]').forEach(function(el){el.textContent=I18N[l][el.dataset.i]||el.textContent});if(me)render()}
+
+function sup(m){toast('Демо: открываем '+m+' поддержку 🚀')}
+
+/* --- auth --- */
+function lkLogin(){
+  var res=findAcc($('#phone').value.trim());
+  if(res&&res.data.pass===$('#pass').value.trim()){me=res.key;sessionStorage.setItem('kv_lk',me);showCk()}
+  else $('#err').style.display='block';
+}
+function logout(){sessionStorage.removeItem('kv_lk');location.reload()}
+function showCk(){
+  var d=accs()[me];if(!d){logout();return}
+  $('#lessons-left').textContent=d.lessons||0;$('#coins').textContent=d.coins||0;
+  $('#login').style.display='none';$('#app').style.display='block';
+  $('#side-name').textContent=d.child;
+  render();
+}
+
+/* --- demo schedule --- */
+var MONTHS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+function nextDates(n){
+  var out=[],d=new Date(),i=0;
+  while(out.length<n){
+    var t=new Date(d);t.setDate(d.getDate()+i);i++;
+    if(t.getDay()===2||t.getDay()===4||t.getDay()===6)out.push(t);
+  }
+  return out;
+}
+function lessons(){
+  var d=accs()[me]||{};
+  var topics={'2D и 3D-игры':['Спрайты и анимация','Управление персонажем','Очки и уровни','Своя аркада: часть 1','Своя аркада: часть 2','Презентация проекта'],
+  'Сайты и вёрстка':['HTML: структура страницы','CSS: цвета и шрифты','Flexbox-вёрстка','Сайт-визитка: часть 1','Сайт-визитка: часть 2','Презентация проекта'],
+  'Приложения':['Экраны и кнопки','Списки и данные','Чат-бот','Приложение: часть 1','Приложение: часть 2','Презентация проекта'],
+  'Нейросети и ИИ':['Как думает нейросеть','Промпты','Генерация картинок','ИИ-проект: часть 1','ИИ-проект: часть 2','Презентация проекта'],
+  'Python с нуля':['Переменные и циклы','Функции','Списки и словари','Игра на Python: часть 1','Игра на Python: часть 2','Презентация проекта'],
+  'Roblox Studio':['Первый мир','Модели и Lua','Скрипты','Обби: часть 1','Обби: часть 2','Презентация проекта']};
+  var tp=topics[d.course]||topics['2D и 3D-игры'];
+  var ds=nextDates(6),out=[];
+  ds.forEach(function(t,i){
+    out.push({date:t,topic:tp[i%tp.length],time:i%2?'18:00':'17:00',group:i%3===2?'Индивидуально':'Мини-группа',done:false});
+  });
+  var n=d.lessons||0;
+  if(!n)return [];
+  return out.slice(0,n);
+}
+
+/* --- chat helpers --- */
+function unreadForMe(){return (chats()[me]||[]).filter(function(m){return m.from==='teacher'&&!m.seen}).length}
+function markSeen(){var c=chats(),ch=false;(c[me]||[]).forEach(function(m){if(m.from==='teacher'&&!m.seen){m.seen=true;ch=true}});if(ch)set(KEY_CHAT,c)}
+
+/* --- render --- */
+function page(p){curPage=p;markSeen();render();if(window.innerWidth<900)$('#sidebar').classList.remove('open')}
+function render(){
+  if(!me)return;
+  var d=accs()[me];if(!d){logout();return}
+  var T=I18N[lang];
+  /* badges */
+  var u=unreadForMe();
+  var bb=$('#b-chat');bb.style.display=u?'flex':'none';bb.textContent=u;
+  /* menu */
+  document.querySelectorAll('.mitem').forEach(function(el){el.classList.toggle('active',el.dataset.p===curPage)});
+  var L=lessons();
+  var t=TEACHERS[d.teacher]||TEACHERS['Анна'];
+  var H='';
+
+  if(curPage==='lessons'){
+    var g=$('#f-group')?$('#f-group').value:'all',p=$('#f-period')?$('#f-period').value:'all';
+    var list=L.filter(function(x){
+      if(g==='group'&&x.group!=='Мини-группа')return false;
+      if(g==='indiv'&&x.group!=='Индивидуально')return false;
+      if(p==='week'&&x.date-new Date()>7*864e5)return false;
+      if(p==='month'&&x.date-new Date()>31*864e5)return false;
+      return true});
+    H+='<h1 class="pg">'+T.upc+'</h1><div class="uline"></div>';
+    var lv=null;try{lv=JSON.parse(localStorage.getItem('kv_live'))}catch(e){}
+    var isLive=!!(lv&&lv.k&&lv.k===me);
+    if(isLive&&Date.now()-lv.t0>2*3600*1000){isLive=false;localStorage.removeItem('kv_live')}
+    H+='<div class="startcard'+(isLive?' live':'')+'">'
+      +(isLive?'<div style="font-weight:700;font-size:16px">🔴 Урок идёт сейчас! · '+Math.round((Date.now()-lv.t0)/60000)+' мин</div><div class="meta" style="color:var(--mut)">'+esc(d.course)+' · '+esc(d.teacher||'Преподаватель')+'</div>'
+              :'<div class="meta" style="color:var(--mut)">'+((d.lessons||0)?'Урок ещё не начался — учитель запустит его из админ-панели':'Уроков пока нет — попросите администратора начислить уроки')+'</div>')
+      +'<button class="startbtn'+(isLive?' on':'')+'" '+(isLive?'onclick="openCall(0)"':'disabled')+'>Start Lesson</button></div>';
+    H+='<div class="filters">'
+      +'<div class="fsel"><label>'+T.group+'</label><select id="f-group" onchange="render()"><option value="all">'+T.all+'</option><option value="group">Мини-группа</option><option value="indiv">Индивидуально</option></select></div>'
+      +'<div class="fsel"><label>'+T.period+'</label><select id="f-period" onchange="render()"><option value="all">'+T.all+'</option><option value="week">Неделя</option><option value="month">Месяц</option></select></div>'
+      +'</div>';
+    if(!list.length)H+='<div class="card"><div class="empty"><div class="big">'+((d.lessons||0)?'🗓':'🎁')+'</div>'+((d.lessons||0)?'Уроков по фильтру не нашлось':'Уроков пока нет — попросите администратора начислить уроки в админ-панели')+'</div></div>';
+    list.forEach(function(x,idx){
+      H+='<div class="card lesson" style="margin-bottom:12px">'
+      +'<div class="dt"><div class="d">'+x.date.getDate()+'</div><div class="m">'+MONTHS[x.date.getMonth()]+'</div></div>'
+      +'<div class="info"><b>'+esc(x.topic)+'</b><div class="meta">'+esc(d.course)+' · '+esc(x.group)+' · '+x.time+' · '+esc(t.name)+'</div></div>'
+      +'<button class="enter-btn" onclick="openCall('+idx+')">'+T.enter+'</button></div>'});
+    H+='<div class="card support"><span class="lbl">'+T.contact+'</span>'
+      +'<a class="supbtn max" href="#" onclick="sup(\'MAX\');return false">🅰 MAX</a>'
+      +'<a class="supbtn tg" href="#" onclick="sup(\'Telegram\');return false">✈ Telegram</a></div>';
+  }
+
+  if(curPage==='profile'){
+    H+='<h1 class="pg">'+T.mycourse+'</h1><div class="uline"></div>';
+    H+='<div class="card"><div class="userbox" style="margin-bottom:18px"><div class="avatar" style="width:56px;height:56px;font-size:26px">🪐</div><div><b style="font-size:18px">'+esc(d.child)+'</b><div class="meta" style="color:var(--mut)">'+esc(d.parent)+' · '+esc(d.phone||me)+'</div></div></div>'
+      +'<div class="kv-row">'
+      +'<div class="kv"><div class="k">'+T.teacher+'</div><div class="v">'+t.emoji+' '+esc(t.name)+'</div></div>'
+      +'<div class="kv"><div class="k">Курс</div><div class="v">'+esc(d.course)+'</div></div>'
+      +'<div class="kv"><div class="k">'+T.format+'</div><div class="v">мини-группа / индивидуально</div></div>'
+      +'<div class="kv"><div class="k">'+T.schedule+'</div><div class="v">1–2 раза в неделю, 60 мин</div></div>'
+      +'<div class="kv"><div class="k">'+T.status+'</div><div class="v">вас ждёт первый урок 🎉</div></div>'
+      +'</div>'
+      +'<div style="margin-top:18px"><span class="chip">'+t.emoji+' '+esc(t.role)+'</span><span class="chip">'+esc(d.age||'')+'</span><span class="chip">'+esc(d.course)+'</span></div>'
+      +'<p style="margin-top:14px;color:#555;font-size:14px">'+esc(t.bio)+'</p></div>';
+  }
+
+  if(curPage==='chats'){
+    H+='<h1 class="pg">'+T.chattitle+'</h1><div class="uline"></div>';
+    H+='<div class="card" style="padding:16px"><div class="chat-wrap">';
+    H+='<div class="chat-list"><div class="chat-item active" onclick="page(\'chats\')"><div><b>'+t.emoji+' '+esc(t.name)+'</b><small>'+esc(d.course)+'</small></div>'+(u?'<span class="badge">'+u+'</span>':'')+'</div></div>';
+    H+='<div class="chat-main"><div class="chat-head"><div class="avatar">'+t.emoji+'</div><div><b>'+esc(t.name)+'</b><small>'+esc(t.role)+' · '+T.noreads+'</small></div></div>'
+      +'<div class="msgs" id="chat-msgs"></div>'
+      +'<div id="ai-typing" style="display:none;padding:2px 10px;font-size:12px;opacity:.75">🤖 печатает…</div>'
+      +'<div class="chat-input"><input id="msg-input" placeholder="'+T.msgph+'" onkeydown="if(event.key===\'Enter\')lkSend()"><button onclick="lkSend()">➤</button></div></div>';
+    H+='</div></div>';
+  }
+
+  if(curPage==='homework'){
+    H+='<h1 class="pg">'+T.hwtitle+'</h1><div class="uline"></div><div class="card">';
+    var hw=[{t:'Мини-проект недели: доработать класс урока',dd:'до следующего занятия',ok:false},{t:'Повторить конспект и запустить свой проект дома',dd:'до четверга',ok:true}];
+    hw.forEach(function(x,i){H+='<div class="hw"><div class="ic">📝</div><div><b>'+esc(x.t)+'</b><div class="meta" style="color:var(--mut);font-size:12.5px">'+esc(x.dd)+'</div></div><span class="st tag '+(x.ok?'t-done':'t-hw')+'">'+(x.ok?'✓ Сдано':'К выполнению')+'</span></div>'});
+    H+='</div>';
+  }
+
+  if(curPage==='news'){
+    H+='<h1 class="pg">'+T.newstitle+'</h1><div class="uline"></div><div class="card">';
+    H+='<div class="news"><b>🎁 Кодкоины за отзывы!</b>Оставьте отзыв о занятиях и получите кодкоины на счёт. Подробности — у вашего преподавателя в чате.<small>сегодня</small></div>';
+    H+='<div class="news"><b>🚀 Новый модуль стартует на этой неделе</b>Проверьте расписание на вкладке Lessons.<small>3 дня назад</small></div></div>';
+  }
+
+  if(curPage==='video'){
+    H+='<h1 class="pg">'+T.vidtitle+'</h1><div class="uline"></div><div class="card">';
+    [{n:'Разбор урока: '+((L[0]||{}).topic||'Введение'),len:'18 мин'}, {n:'Бонус: как придумать идею для проекта',len:'9 мин'}].forEach(function(v){
+      H+='<div class="hw"><div class="ic">▶</div><div><b>'+esc(v.n)+'</b><div class="meta" style="color:var(--mut);font-size:12.5px">'+v.len+' · демо</div></div><span class="st tag t-soon">Смотреть</span></div>'});
+    H+='</div>';
+  }
+
+  if(curPage==='support'){
+    H+='<h1 class="pg">'+T.supptitle+'</h1><div class="uline"></div><div class="card support">';
+    H+='<a class="supbtn max" href="#" onclick="sup(\'MAX\');return false">🅰 MAX</a><a class="supbtn tg" href="#" onclick="sup(\'Telegram\');return false">✈ Telegram</a>';
+    H+='<a class="supbtn" href="tel:+74951485811">📞 +7 (495) 148-58-11</a><a class="supbtn" href="mailto:hello@kvantastika.example">✉ hello@kvantastika.example</a></div>';
+  }
+
+  if(curPage==='attendance'){
+    H+='<h1 class="pg">'+T.atttitle+'</h1><div class="uline"></div><div class="card"><table class="att"><tr><th>'+T.date+'</th><th>'+T.lesson+'</th><th>'+T.result+'</th></tr>';
+    var past=[{dt:'прошлая неделя',tp:'Вводный урок',r:'✓ '+T.passed},{dt:'2 недели назад',tp:'Первый проект',r:'✓ '+T.passed+' · 10 кодкоинов'}];
+    past.forEach(function(x){H+='<tr><td>'+x.dt+'</td><td>'+esc(x.tp)+'</td><td>'+x.r+'</td></tr>'});
+    H+='</table></div>';
+  }
+
+  if(curPage==='games'){
+    H+='<h1 class="pg">'+T.gamestitle+'</h1><div class="uline"></div><div class="card">';
+    [{n:'Космический кликер',e:'🚀'},{n:'Гонки на кратерах',e:'🏎'},{n:'Пиксель-платформер',e:'👾'}].forEach(function(g){
+      H+='<div class="gamecard"><span class="ic">'+g.e+'</span><div><b>'+g.n+'</b><div class="meta" style="color:var(--mut);font-size:12.5px">демо-игра · играй прямо в кабинете</div></div><button class="enter-btn" style="margin-left:auto" onclick="toast(\'Демо: запускаем игру 🎮\')">Play</button></div>'});
+    H+='</div>';
+  }
+
+  if(curPage==='master'){
+    H+='<h1 class="pg">'+T.mastertitle+'</h1><div class="uline"></div><div class="card">';
+    [{n:'Вебинар: как сделать первую игру за час',d:'суббота, 12:00'},{n:'Встреча с разработчиком',d:'в ближайшую субботу'}].forEach(function(m){
+      H+='<div class="hw"><div class="ic">🎤</div><div><b>'+esc(m.n)+'</b><div class="meta" style="color:var(--mut);font-size:12.5px">'+esc(m.d)+'</div></div><span class="st tag t-soon">Записаться</span></div>'});
+    H+='</div>';
+  }
+
+  if(curPage==='blocktown'){
+    H+='<h1 class="pg">'+T.bttitle+'</h1><div class="uline"></div><div class="card"><div class="empty"><div class="big">🏙</div>Block Town — демо-городок учеников «Квантастики».<br>Здесь появятся постройки и проекты, которые вы сделаете на курсе.</div></div>';
+  }
+
+  if(curPage==='typing'){
+    H+='<h1 class="pg">'+T.typtitle+'</h1><div class="uline"></div><div class="card"><div class="empty"><div class="big">⌨</div>Тренажёр печати — демо-раздел.<br>Лучший результат: <b>84 зн/мин</b> 🏆</div></div>';
+  }
+
+  $('#main').innerHTML=H;
+  if(curPage==='chats')renderChat();
+}
+
+function renderChat(){
+  if(!me||curPage!=='chats')return;
+  var box=$('#chat-msgs');if(!box)return;
+  var msgs=chats()[me]||[];
+  box.innerHTML=msgs.map(function(m){return '<div class="msg '+(m.from==='user'?'user':'teacher')+'">'+(m.ai?'🤖 ':'')+esc(m.text)+'<small>'+m.t+'</small></div>'}).join('');
+  box.scrollTop=box.scrollHeight;
+  markSeen();updBadge();
+}
+function updBadge(){var u=unreadForMe(),b=$('#b-chat');b.style.display=u?'flex':'none';b.textContent=u}
+function lkSend(){
+  var inp=$('#msg-input'),text=inp.value.trim();
+  if(!text||!me)return;
+  var c=chats();(c[me]=c[me]||[]).push({from:'user',text:text,t:now()});set(KEY_CHAT,c);
+  inp.value='';renderChat();
+  scheduleAI();
+}
+/* --- ИИ-помощник --- */
+function aiOn(){return localStorage.getItem('kv_ai_on')!=='0'}
+function aiMode(){return localStorage.getItem('kv_ai_mode')||'offline'}
+function aiHistory(){var c=chats()[me]||[];return c.slice(-6).map(function(m){return (m.from==='user'?'Ученик: ':'Преподаватель: ')+m.text}).join('\n')}
+function offlineReply(){
+  var c=chats()[me]||[],last=null;c.forEach(function(m){if(m.from==='user')last=m});
+  var raw=(last&&last.text)||'',t=raw.toLowerCase();
+  var acc=accs()[me]||{},name=(acc.child||'').split(' ')[0]||'друг',tn=acc.teacher||'Анна';
+  if(/привет|здравств|хай|hello|ку\b/.test(t))return 'Привет, '+name+'! 👋 Я '+tn+'. Чем помочь — уроки, домашка или что-то не получается?';
+  if(/урок|занят|расписан|когда/.test(t))return (acc.lessons||0)>0?'У тебя осталось уроков: '+(acc.lessons||0)+'. Расписание — в разделе Lessons, ближайшее занятие уже там 📅':'Пока уроков не начислено. Попроси администратора начислить их — и расписание появится в разделе Lessons 📊';
+  if(/кодкоин|кодкойн|балл|coin|монет/.test(t))return 'Кодкоины начисляет администратор — за активность и отзывы. Сейчас у тебя: ◆ '+(acc.coins||0)+'.';
+  if(/домашк|домашн|дз\b/.test(t))return 'Домашние задания — в разделе Homework после занятия. Если что-то не получается, напиши подробнее — разберём вместе!';
+  if(/не работает|ошибк|сломал|баг|не получ/.test(t))return 'Бывает! Опиши, что именно происходит: что делал и что увидел на экране. Скопируй текст ошибки — так найдём проблему быстрее 🛠';
+  if(/спасибо|благодар/.test(t))return 'Всегда рад помочь! 🚀';
+  if(/как дела|чем занят/.test(t))return 'Отлично, спасибо! Готовлю материалы к следующему занятию. А у тебя как дела с проектом?';
+  if(raw.trim().slice(-1)==='?')return 'Хороший вопрос! Уточню детали и отвечу подробнее. А пока загляни в разделы Lessons и Homework 🙂';
+  return 'Понял тебя! Если вопрос про уроки или домашку — напиши подробнее, а сложные вопросы я передам преподавателю.';
+}
+function scheduleAI(){
+  if(!aiOn()||!me)return;
+  var c=chats()[me]||[];
+  if(!c.length||c[c.length-1].from!=='user')return;
+  var ty=$('#ai-typing');if(ty)ty.style.display='block';
+  var box=$('#chat-msgs');if(box)box.scrollTop=box.scrollHeight;
+  setTimeout(aiReply,1500);
+}
+function aiReply(){
+  var ty=$('#ai-typing');if(ty)ty.style.display='none';
+  var c=chats()[me]||[];
+  if(!c.length||c[c.length-1].from!=='user')return;
+  var acc=accs()[me]||{},name=(acc.child||'').split(' ')[0]||'друг';
+  var sys='Ты — дружелюбный преподаватель онлайн-школы программирования «Квантастика». Твоё имя: '+(acc.teacher||'Анна')+'. Ученик: '+name+', возраст '+(acc.age||'?')+', курс «'+(acc.course||'?')+'». Осталось уроков: '+(acc.lessons||0)+', кодкоинов: '+(acc.coins||0)+'. Отвечай коротко (2-4 предложения), дружелюбно, на русском.';
+  var hist=aiHistory();
+  var done=function(text){
+    var c2=chats();(c2[me]=c2[me]||[]).push({from:'teacher',ai:true,text:text,t:now()});set(KEY_CHAT,c2);
+    if(curPage==='chats')renderChat();else updBadge();
+  };
+  var m=aiMode();
+  if(m==='custom'){
+    var url=localStorage.getItem('kv_ai_url');
+    if(!url){done(offlineReply());return}
+    fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(localStorage.getItem('kv_ai_key')||'')},body:JSON.stringify({model:localStorage.getItem('kv_ai_model')||'gpt-4o-mini',messages:[{role:'system',content:sys},{role:'user',content:hist||'Привет'}]})}).then(function(r){return r.json()}).then(function(j){var t=j.choices&&j.choices[0]&&j.choices[0].message?j.choices[0].message.content:'';done((t||'').trim()||offlineReply())}).catch(function(){done(offlineReply())});
+    return;
+  }
+  if(m==='pollinations'){
+    fetch('https://text.pollinations.ai/'+encodeURIComponent(hist+'\n\nИнструкция: '+sys)).then(function(r){return r.text()}).then(function(t){done((t||'').trim()||offlineReply())}).catch(function(){done(offlineReply())});
+    return;
+  }
+  done(offlineReply());
+}
+
+var saved=sessionStorage.getItem('kv_lk');
+if(saved&&accs()[saved]){me=saved;showCk()}
+setInterval(function(){if(!me)return;
+  var acc=accs()[me];
+  if(acc){$('#lessons-left').textContent=acc.lessons||0;$('#coins').textContent=acc.coins||0}
+  var gs=get('kv_grants',[]),ch=false;
+  gs.forEach(function(g){if((g.phone||'').replace(/\D/g,'')===digits(me)&&!g.seen){g.seen=true;ch=true;toast('🎁 Вам начислено: '+g.text)}});
+  if(ch){set('kv_grants',gs);if(curPage==='lessons')render()}
+  var lv2=null;try{lv2=JSON.parse(localStorage.getItem('kv_live'))}catch(e){}
+  var on=!!(lv2&&lv2.k===me&&Date.now()-lv2.t0<=2*3600*1000);
+  if(on&&!prevLive){prevLive=true;toast('🔴 Учитель начал урок! Подключайтесь');if(curPage==='lessons')render()}
+  if(!on&&prevLive){prevLive=false;if(callState)leaveCall();toast('✅ Урок завершён · списан 1 урок');if(curPage==='lessons')render()}
+  updBadge();if(curPage==='chats')renderChat()
+},2000);
+var prevLive=false;
+
+/* ===== Окно созвона ===== */
+var callState=null;
+function openCall(i){
+  var lv=null;try{lv=JSON.parse(localStorage.getItem('kv_live'))}catch(e){}
+  if(!(lv&&lv.k===me&&Date.now()-lv.t0<=2*3600*1000)){toast('⏳ Урок ещё не начался — дождитесь, когда учитель запустит его');return}
+  var d=accs()[me]||{};
+  var code='kvantastika-'+Math.random().toString(36).slice(2,9);
+  var link='https://meet.jit.si/'+code;
+  callState={t0:Date.now(),mic:true,cam:true,scr:false,timer:null,idx:i||0,link:link};
+  var ov=document.createElement('div');
+  ov.className='call-ov'; ov.id='callOv';
+  ov.innerHTML=
+   '<div class="call-top"><span>🪐 Урок · '+esc(d.course||'')+'</span><span class="live">● В эфире <b id="callTime">00:00</b></span></div>'
+  +'<div class="call-tiles">'
+  +'<div class="tile speaking" id="tileT"><div style="font-size:56px">👨‍🏫</div><div class="st">'+esc(d.teacher||'Преподаватель')+' · говорит…</div></div>'
+  +'<div class="tile" id="tileMe"><div style="font-size:56px">🙂</div><div class="st" id="meState">Вы</div></div>'
+  +'</div>'
+  +'<div class="call-bar">'
+  +'<button class="cbtn" id="bMic" onclick="togMic()">🎤</button>'
+  +'<button class="cbtn" id="bCam" onclick="togCam()">📷</button>'
+  +'<button class="cbtn" id="bScr" onclick="togScr()">🖥️</button>'
+  +'<button class="cbtn leave" onclick="leaveCall()">✕</button>'
+  +'</div>'
+  +'<div class="call-link">Ссылка на созвон: '+link+' '
+  +'<button class="cbtn" style="width:auto;height:32px;border-radius:8px;font-size:13px;padding:0 12px" onclick="copyCall()">Копировать</button> '
+  +'<a href="'+link+'" target="_blank" style="color:#8ab4ff;text-decoration:none;margin-left:8px">Открыть созвон ↗</a></div>';
+  document.body.appendChild(ov);
+  requestAnimationFrame(function(){ov.classList.add('on')});
+  callState.timer=setInterval(function(){
+    var s=Math.floor((Date.now()-callState.t0)/1000);
+    var mm=('0'+Math.floor(s/60)).slice(-2), ss=('0'+(s%60)).slice(-2);
+    var el=document.getElementById('callTime'); if(el)el.textContent=mm+':'+ss;
+  },1000);
+}
+function togMic(){callState.mic=!callState.mic;document.getElementById('bMic').classList.toggle('off',!callState.mic);document.getElementById('meState').textContent=callState.mic?'Вы':'Микрофон выключен';}
+function togCam(){callState.cam=!callState.cam;document.getElementById('bCam').classList.toggle('off',!callState.cam);var m=document.querySelector('#tileMe div');if(m)m.style.opacity=callState.cam?1:.2;}
+function togScr(){callState.scr=!callState.scr;document.getElementById('bScr').classList.toggle('off',!callState.scr);toast(callState.scr?'🖥️ Демонстрация экрана включена':'🖥️ Демонстрация выключена');}
+function copyCall(){if(callState&&navigator.clipboard)navigator.clipboard.writeText(callState.link);toast('🔗 Ссылка скопирована');}
+function leaveCall(){
+  clearInterval(callState.timer);
+  var mins=Math.max(1,Math.round((Date.now()-callState.t0)/60000));
+  var ov=document.getElementById('callOv'); if(ov)ov.remove();
+  toast('✅ Урок завершён · длительность '+mins+' мин');
+  callState=null;
+}
+</script>
+</body>
+</html>
